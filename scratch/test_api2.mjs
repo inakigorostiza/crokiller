@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config({ path: ".env.local" });
 
-import { getMcpClient } from "./src/lib/mcp.ts";
+import { getMcpClient } from "./src/lib/mcp";
 
 async function run() {
     const client = await getMcpClient();

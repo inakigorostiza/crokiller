@@ -1,4 +1,4 @@
-import { croAgentTools } from "./src/lib/agent/tools.ts";
+import { croAgentTools } from "./src/lib/agent/tools";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import { z } from "zod";
 

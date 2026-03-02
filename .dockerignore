@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+.env
+scratch
+Dockerfile
+deploy.sh
+fix_imports.py

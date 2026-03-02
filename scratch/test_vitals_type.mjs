@@ -1,5 +1,5 @@
 import { getMcpClient } from "./src/lib/mcp.js";
-import 'dotenv/config';
+import 'dotenv/config'"';
 
 async function main() {
     try {

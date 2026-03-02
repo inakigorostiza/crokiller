@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config({ path: ".env.local" });
-import { getMcpClient } from "./src/lib/mcp.ts";
+import { getMcpClient } from "./src/lib/mcp";
 
 async function run() {
     const client = await getMcpClient();
@@ -11,7 +11,7 @@ async function run() {
                  kind: "DataVisualizationNode",
                  source: {
                      kind: "HogQLQuery",
-                     query: "SELECT properties.$current_url, AVG(toFloat(properties.$web_vitals_lcp_value)) as avg_lcp FROM events WHERE event = '$web_vitals' AND timestamp >= now() - INTERVAL 30 DAY GROUP BY properties.$current_url ORDER BY avg_lcp DESC LIMIT 3"
+                     query: "SELECT properties.$entry_pathname, COUNT(*) as total_sessions, ROUND(countIf(properties.$is_bounce = true) / COUNT(*) * 100, 2) AS bounce_rate FROM events WHERE event = '$pageview' AND timestamp >= now() - INTERVAL 30 DAY GROUP BY properties.$entry_pathname HAVING total_sessions > 10 ORDER BY bounce_rate DESC LIMIT 3"
                  }
             }
         }
